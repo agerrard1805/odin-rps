@@ -4,11 +4,13 @@ let humanChoice = "";
 let computerScore = 0;
 let humanScore = 0;
 
+roundCount = 0;
+
 function getRandomInt(max) {
   return Math.floor(Math.random() * max);
 }
 
-const randNumber = getRandomInt(3);
+let randNumber = getRandomInt(3);
 
 // console.log(randNumber);
 
@@ -25,8 +27,7 @@ function getComputerChoice(rpsNumber) {
 
 // console.log(getComputerChoice(randNumber));
 
-let rpsQuestion = prompt("Please enter rock, paper, or scissors.");
-let rpsQuestionUpper = rpsQuestion.toUpperCase();
+const rpsQuestion = "Please enter rock, paper, or scissors.";
 
 // console.log(rpsQuestionUpper);
 
@@ -51,6 +52,21 @@ function playRound(humanRPS, computerRPS) {
         humanScore++
         console.log("Human wins! " + humanRPS + " beats " + computerRPS + " Score is: " + humanScore + " to the human and " + computerScore + " to the computer");
     }
+    roundCount++;
 }
 
-playRound(getHumanChoice(rpsQuestionUpper), getComputerChoice(randNumber));
+while (roundCount < 6) {
+let userInput = prompt(rpsQuestion);
+let userInputUpper = userInput.toUpperCase();
+randNumber = getRandomInt(3);
+playRound(getHumanChoice(userInputUpper), getComputerChoice(randNumber));
+}
+
+console.log("Final score is " + humanScore + " to human, and " + computerScore + " to the computer.")
+if (humanScore > computerScore) {
+    console.log("Human wins!");
+} else if (humanScore < computerScore) {
+    console.log("Computer wins!")
+} else {
+    console.log("It's a tie!")
+}
